@@ -1,0 +1,23 @@
+# 依赖与构建产物（镜像内会重新构建）
+node_modules
+dist
+release
+
+# 版本管理
+.git
+.gitignore
+
+# 文档与本地产物
+*.md
+*.docx
+*.log
+
+# 编辑器 / 系统文件
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+_covers

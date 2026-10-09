@@ -1,0 +1,26 @@
+# 无畏契约专属灵敏度智能生成器 - Web 版一键部署
+# 用法：
+#   构建并启动:  docker compose up -d --build
+#   停止:        docker compose down
+#   访问:        http://localhost:8080
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: valorant-sens-generator:latest
+    container_name: valorant-sens-web
+    ports:
+      - "8080:80"          # 宿主机 8080 -> 容器 80（可按需修改左侧端口）
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # 若已本地 npm run build 过 dist，可改用以下挂载方式（跳过镜像内构建）：
+    # volumes:
+    #   - ./dist:/usr/share/nginx/html:ro
+    # 注意：改用挂载方式时无需 build，直接 docker compose up -d
