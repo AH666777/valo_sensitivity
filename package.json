@@ -4,7 +4,17 @@
   "version": "0.1.0",
   "description": "基于测试数据自动生成无畏契约合规灵敏度的智能工具",
   "author": "VAL Sens Studio",
-  "private": true,
+  "license": "MIT",
+  "keywords": [
+    "valorant",
+    "sensitivity",
+    "aim-trainer",
+    "edpi",
+    "vue3",
+    "vite",
+    "game-tools"
+  ],
+  "private": false,
   "engines": {
     "node": ">=20"
   },
@@ -20,9 +30,10 @@
     "start": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
     "serve": "npm run build && vite preview --port 4173 --strictPort",
     "serve:dev": "vite",
-    "test": "node --test src/core/algorithm.test.js src/core/targets.test.js src/stores/settings.test.js"
+    "test": "node --test src/core/algorithm.test.js src/core/targets.test.js src/core/score.test.js src/stores/settings.test.js src/stores/auth.test.js"
   },
   "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655",
     "pinia": "^2.2.6",
     "vue": "^3.5.13"
   },

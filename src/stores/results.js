@@ -15,6 +15,11 @@ function isValidStats(s) {
   );
 }
 
+/** 数值字段安全读取：脏值一律回落到默认值，避免 NaN 污染榜单分数 */
+function num(v, fallback = 0) {
+  return typeof v === "number" && Number.isFinite(v) ? v : fallback;
+}
+
 function isValidResult(r) {
   if (!isPlainObject(r) || !isPlainObject(r.result)) return false;
   const res = r.result;
@@ -41,6 +46,7 @@ export const useResultsStore = defineStore("results", {
     /**
      * micro 结果并入 stop（加权合并，审查项 B9）：
      * stop 命中样本量通常较大，按样本数加权避免简单平均失真。
+     * 耗时与反应时间按样本量同步合并，保证排行榜速度分口径一致。
      */
     submitMicro(stat) {
       const prev = this.stats.stop;
@@ -48,10 +54,16 @@ export const useResultsStore = defineStore("results", {
       const prevN = prev?.samples || 0;
       if (prev && prevN + curN > 0) {
         const total = prevN + curN;
+        const w = (prevN / total) * 100;
+        const c = (curN / total) * 100;
         this.submitTest("stop", {
           hitRate: Math.round((prev.hitRate * prevN + stat.hitRate * curN) / total),
           avgError: (prev.avgError * prevN + stat.avgError * curN) / total,
           samples: total,
+          duration: num(prev.duration) + num(stat.duration),
+          firstHitMs: num(prev.firstHitMs) || num(stat.firstHitMs),
+          avgReactionMs:
+            num(prev.avgReactionMs) * w + num(stat.avgReactionMs) * c,
         });
       } else {
         this.submitTest("stop", stat);

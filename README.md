@@ -2,43 +2,100 @@
 
 # 无畏契约专属灵敏度智能生成器
 
-**VAL Sens Generator** · 通过真实测试数据算出属于你的灵敏度
+**打出来的手感，算出来的灵敏度**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883.svg)](https://vuejs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646cff.svg)](https://vitejs.dev/)
-[![Electron](https://img.shields.io/badge/Electron-33-47848F.svg)](https://www.electronjs.org/)
+基于真实测试数据（命中率 / 过冲率 / 制动偏差）按权重换算 eDPI，
+输出主灵敏度、开镜倍率与狙击灵敏度，附逐条中文调整说明。
+
+[![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs)](https://vuejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646cff?logo=vitedotjs)](https://vitejs.dev/)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=47848F)](https://www.electronjs.org/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-45%20passed-success)](https://nodejs.org/)
+
+[在线体验](https://valo-sens-generator.app.workbuddy.host/?sharecode=RTDP7UCY4L) ·
+[报告问题](https://github.com/ah6667778/valo_sensitivity/issues) ·
+[贡献指南](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## 这是什么
+## 这东西解决什么问题
 
-一个开箱即用的**灵敏度生成器 + 练枪场**，专为《无畏契约》(VALORANT) 设计。
+市面上绝大多数「灵敏度推荐工具」是**问卷式**的：填几个身高、鼠标垫、操作习惯，
+套一个固定公式，输出一个数字。它不问你的真实手感，给出的结果本质上是**别人的平均值**。
 
-大部分「灵敏度推荐工具」只是让你填一份问卷，然后套一个公式给你一个数字。这里的做法不一样：
-**先让你真的练，再根据你的实际表现算**。
+这个项目的思路相反——**先测后算**：
 
-工具会在页面上跑 4 科仿真的射击测试（跟枪 / 定点瞄准 / 急停 / 转视角），
-采集你的命中率、过冲率、制动偏差等真实数据，再加权算出最贴合你手感的灵敏度 ——
-包括主灵敏度、开镜倍率、狙击灵敏度和换算后的 eDPI。
+```
+问卷式工具                          本项目
+┌──────────────┐                   ┌──────────────────────────────┐
+│ 填问卷        │                   │ 真的打几轮（4 科仿真测试）      │
+│      ↓       │                   │            ↓                 │
+│ 套固定公式    │                   │ 采集命中率 / 过冲率 / 制动偏差  │
+│      ↓       │                   │            ↓                 │
+│ 别人的平均值  │                   │ 按权重换算你的专属 eDPI        │
+└──────────────┘                   └──────────────────────────────┘
+```
 
-**训练 / 测试双模式**：
-- **自由练枪** — 5 个练习场景（含仅训练用的微调练习），不计分、不生成结果，纯练手感
-- **灵敏度测试** — 4 科加权测试，跑完直接出结果
-
-整个流程无需登录、无需后端，数据全部存在浏览器本地。
+**结果**：输出的灵敏度是**基于你自己的实际操作数据**算出来的，而不是猜的。
 
 ---
 
-## 效果预览
+## 功能
 
-```
-参数设置  →  灵敏度测试（4 科）  →  领取结果（一键复制）
-   ↓                ↓
- DPI / 准星      跟枪 · 瞄准 · 急停 · 转视角
-```
+### 🎯 灵敏度生成
+
+- **4 科加权测试**：跟枪 40%、定点瞄准 30%、急停 20%、转视角 10%
+- **基准换算**：目标 eDPI 300，按你的 DPI 联动计算基准灵敏度（覆盖 100–32000 全域 DPI）
+- **修正系数 k**：根据各科实际表现动态调整，钳制在 0.6–1.5
+- **合规输出**：主灵敏度、开镜倍率、狙击灵敏度、eDPI，数值落在游戏合规区间
+- **逐条中文说明**：告诉你每一步为什么这么调，不只给数字
+
+### 🎮 自由练枪
+
+5 个场景，只为找手感、不计分、不出结果：
+跟枪练习 · 定点瞄准练习 · 急停练习 · 微调练习 · 转视角练习
+
+### 🏆 竞技排行榜
+
+完成测试后按 **准度 50% + 反应 30% + 稳定 20%** 计算综合分，可提交上榜：
+
+- 三维度分数独立展示（准度 / 反应 / 稳定）
+- 段位评级：白银 → 黄金 → 铂金 → 钻石 → 宗师
+- 同一设备只保留最高分（服务端 `ON CONFLICT` 实现，防刷榜）
+- 榜单附带玩家的 DPI 与灵敏度快照，可横向对比手感差异
+- 网络异常时自动降级为本地模式，不中断使用
+
+### 🔐 登录流程
+
+前端演示级的完整认证流程：登录 / 注册切换、字段级校验、错误提示、加载态、密码显隐、
+会话持久化。代码预留 `configureAuthAdapter()` 扩展点，接入真实后端只需替换适配器。
+
+> ⚠️ 这是**纯前端演示实现**，不具备真实身份认证能力，请勿使用重要密码。
+> 详见 [SECURITY.md](SECURITY.md)。
+
+### 🖥️ 桌面端
+
+基于 Electron 打包，Windows / macOS 双平台。启用 `contextIsolation`、
+关闭 `nodeIntegration`，通过 preload 暴露最小 IPC 接口。
+
+---
+
+## 技术栈
+
+| 层 | 选型 | 说明 |
+| --- | --- | --- |
+| 框架 | Vue 3.5 | Composition API + `<script setup>` |
+| 构建 | Vite 5 | 产物为 iife 格式，规避 `file://` 下的 ESM CORS 限制 |
+| 状态 | Pinia 2 | settings / results / auth / leaderboard 四份状态 |
+| 样式 | 原生 CSS | CSS 变量 + 响应式断点，无 UI 框架依赖 |
+| 后端 | WorkBuddy Cloud Service | 托管 PostgreSQL，排行榜读写 |
+| 桌面 | Electron 33 | Win / macOS 打包 |
+| 测试 | `node:test` | 45 项单元测试，零测试框架依赖 |
+
+**运行时依赖仅 3 个**：`vue`、`pinia`、`@tencent-ai/workbuddy-cloud-sdk`。
 
 ---
 
@@ -46,251 +103,279 @@
 
 ### 环境要求
 
-- **Node.js ≥ 20**
-- 现代浏览器（Chrome / Edge / Firefox）
-- Windows 用户额外提供 `.bat` 快捷脚本（macOS / Linux 见下方命令）
+- Node.js ≥ 20
+- npm
 
-### Web 版（本地预览）
+### 本地运行
 
 ```bash
-# 1. 安装依赖
-npm install
-
-# 2. 开发模式（热更新）
-npm run dev
-# 打开 http://localhost:5173
-
-# 3. 生产构建 + 本地预览
-npm run serve
-# 打开 http://localhost:4173
+npm install      # 安装依赖
+npm run dev      # 开发服务器 → http://localhost:5173
 ```
 
-<details>
-<summary>Windows 用户：双击脚本（推荐）</summary>
-
-项目根目录提供两个脚本，省去手动敲命令：
+### Windows 一键脚本
 
 | 脚本 | 作用 |
 | --- | --- |
-| `start.bat` | 双击即可：自动构建 → 启动服务 → 打开浏览器（`4173` 端口） |
-| `start.bat dev` | 命令行加 `dev` 参数，走 Vite 热更新模式（`5173` 端口） |
-| `stop.bat` | 双击即可：关闭服务窗口并释放 `4173` / `5173` 端口 |
+| `start.bat` | 构建 → 启动预览服务（4173）→ 自动打开浏览器 |
+| `start.bat dev` | 开发模式（5173），改代码即时生效 |
+| `stop.bat` | 按窗口标题 + 端口双重清理，释放 4173 / 5173 |
 
-> 脚本采用 GBK 编码以兼容 Windows 中文控制台。如双击无反应，右键选择「以管理员身份运行」，
-> 并确认 Node.js 已正确安装并加入 PATH。
+> 脚本采用 **GBK(cp936) 编码 + CRLF**，这是中文 Windows 下 cmd 的标准做法。
+> 请勿随意改变编码，否则 cmd 解析多字节汉字时会崩溃。
 
-</details>
-
-### Docker 一键部署
+### 全部命令
 
 ```bash
-# 构建并启动（访问 http://localhost:8080）
+npm run dev        # 开发服务器
+npm test           # 单元测试（45 项）
+npm run build      # 生产构建 → dist/
+npm run serve      # 构建并预览（4173）
+npm run build:win  # 打包 Windows 安装包
+npm run build:mac  # 打包 macOS 应用
+npm run dev:all    # Electron 开发模式
+```
+
+### Docker 部署
+
+```bash
 docker compose up -d --build
-
-# 停止
-docker compose down
+# 访问 http://localhost:8080
 ```
 
-采用多阶段构建：`node:20-alpine` 构建 SPA → `nginx:1.27-alpine` 托管静态文件，
-容器内置健康检查。如需修改宿主机端口，改 `docker-compose.yml` 中的 `ports` 左侧值。
-
-也可以手动构建镜像：
-
-```bash
-docker build -t valorant-sens-generator .
-docker run -d -p 8080:80 valorant-sens-generator
-```
-
-### 桌面端（Electron）
-
-```bash
-# 同时启动 vite 与 electron（开发调试）
-npm run dev:all
-
-# 打包当前平台安装包，输出到 release/
-npm run build:app
-
-# 打包 Windows（NSIS 安装程序）
-npm run build:win
-
-# 打包 macOS（dmg + zip）
-npm run build:mac
-```
-
-桌面端通过 `file://` 加载 `dist/`，使用 `contextIsolation` + `contextBridge` 安全桥接，
-渲染层无Node 权限。`file://` 下剪贴板不可靠，由主进程 IPC 兜底。
+内置健康检查与 Nginx 静态托管，`script-src 'self'` 的 CSP 加固。
 
 ---
 
 ## 算法原理
 
-### 测试权重
+### 基准灵敏度
 
-灵敏度由 4 科测试加权计算，权重定义在 `src/core/algorithm.js` 的 `TEST_META`：
+```
+baseSens = 300 / DPI          # 目标 eDPI 取 300（主流玩家常用值）
+sens     = baseSens × k        # k 为修正系数，钳制在 0.6–1.5
+```
 
-| 科目 | 权重 | 考察点 |
-| --- | :---: | --- |
-| 跟枪练习 | 40% | 移动靶匀速/变速跟随的稳定性，过冲与脱靶检测 |
-| 瞄准练习 | 30% | 静态多点位的定位速度与索敌连贯性 |
-| 急停练习 | 20% | 靶位移动后急停的制动精度（开镜/开枪瞬间） |
-| 转视角练习 | 10% | 转身防背身、大范围转移视角的机动性 |
+不设固定档位，任意 DPI 都能算出对应基准值。
 
-> **微调练习**仅存在于自由练枪模式，权重为 0，不参与灵敏度测试。
+### 修正系数 k 的触发条件
 
-### 计算流程
+| 科目 | 条件 | 调整方向 | 依据 |
+| --- | --- | --- | --- |
+| 跟枪 | 过冲率 > 35% | ↓ 降低 | 提升跟枪稳定度 |
+| 跟枪 | 命中率 < 70% | ↑ 提升 | 跟枪存在断层 |
+| 定点瞄准 | 命中率 < 65% | ↑ 提升 | 加快定位速度 |
+| 急停 | 命中率 < 60% 或 平均误差 > 8 | ↓ 降低 | 保住急停精度 |
+| 急停 | 命中率 ≥ 85% 且 平均误差 ≤ 3 | ↑ 略提升 | 保住机动性 |
+| 转视角 | 命中率 < 55% | ↑ 提升 | 增强大范围机动 |
+| 转视角 | 命中率 ≥ 90% | ↓ 略降低 | 防止过度甩动 |
 
-1. **基准值** —— 以主流玩家常用的 `eDPI = 300` 为基准，除以你的 DPI 得到基准灵敏度
-   （覆盖 100–32000 全域 DPI，不设固定档位限制）
-2. **修正系数 `k`** —— 逐项分析测试数据：
-   - 跟枪过冲 > 35% → 降灵敏度；命中率 < 70% → 升灵敏度
-   - 定点瞄准命中率 < 65% → 升灵敏度加快定位
-   - 急停偏差大 → 降灵敏度保精度；控制精准（≥85% 且偏差 ≤3px）→ 略升保机动
-   - 转视角吃力 → 升灵敏度；过度甩动 → 略降
-   - 系数最终钳制在 `0.6 – 1.5` 区间，避免过度修正
-3. **合规钳制** —— 输出值限制在游戏允许的 `0.01 – 10.0` 内，保留两位小数
-4. **开镜倍率** —— 综合得分 ≥ 85 且灵敏度 ≥ 0.3 时建议 `0.9`（爆头线微调），否则 `1.0`
-5. **生成建议** —— 附带逐条中文说明，告知本次调整的原因
+### 开镜倍率
 
-所有试验参数（科目时长、靶径、存活窗口、运动参数）集中在 `src/core/config.js`，
-作为单一数据源供组件与靶位系统共享，避免魔法常量散落。
+综合得分 ≥ 85 且主灵敏度 ≥ 0.3 时取 **0.9**（爆头线微调建议），否则取 **1.0**。
+
+### 竞技分（排行榜）
+
+```
+total = accuracy × 0.5 + reaction × 0.3 + stability × 0.2
+```
+
+- **准度**：各科命中率按科目权重加权，权重在已完成科目间重新分配（只测一科不会满分）
+- **反应**：命中速度与落点精度各占一半。点射类用「每秒命中数」，跟枪用「贴靶帧占比」
+- **稳定**：过冲率与动作抖动取较高惩罚项，35% 过冲起扣、4px 偏移起扣
 
 ---
 
 ## 项目结构
 
 ```
+.
 ├── src/
-│   ├── core/                # 核心逻辑（无 UI 依赖，可独立测试）
-│   │   ├── algorithm.js     #   灵敏度生成算法 + 权重/修正系数
-│   │   ├── config.js        #   试验参数单一数据源
-│   │   ├── targets.js       #   靶位生成与运动逻辑
-│   │   ├── timer.js         #   计时器
-│   │   └── crosshair.js     #   准星绘制
-│   ├── components/          # Vue 组件
-│   │   ├── DpiSettings.vue  #   DPI / 回报率 / 准星设置
-│   │   ├── PracticeHub.vue  #   自由练枪
-│   │   ├── TestWizard.vue   #   灵敏度测试流程
-│   │   ├── TestCanvas.vue   #   测试画布
-│   │   └── ResultPanel.vue  #   结果展示与复制
-│   ├── stores/              # Pinia 状态管理
-│   │   ├── settings.js      #   参数与预设持久化
-│   │   └── results.js       #   测试结果管理
-│   ├── utils/storage.js     # localStorage 安全读写封装
+│   ├── core/                    # 纯逻辑层：零 Vue 依赖，全部可单元测试
+│   │   ├── algorithm.js         #   灵敏度生成算法（权重、修正系数、合规钳制）
+│   │   ├── score.js             #   竞技分算法（三维度评分 + 段位）
+│   │   ├── config.js            #   科目参数单一数据源（时长 / 靶径 / 运动参数）
+│   │   ├── targets.js           #   靶位生成与运动（六种运动模式）
+│   │   ├── timer.js             #   计时器
+│   │   ├── crosshair.js         #   准星绘制
+│   │   └── *.test.js            #   对应单测
+│   ├── stores/                  # 状态与持久化
+│   │   ├── settings.js          #   鼠标参数 / 准星 / 预设
+│   │   ├── results.js           #   测试统计与灵敏度结果
+│   │   ├── auth.js              #   认证流程（可插拔适配器）
+│   │   └── leaderboard.js       #   排行榜云端读写与降级
+│   ├── components/              # 纯展示层，不写业务计算
+│   │   ├── TestCanvas.vue       #   测试画布（命中判定与数据采集）
+│   │   ├── TestWizard.vue       #   测试向导
+│   │   ├── PracticeHub.vue      #   自由练枪
+│   │   ├── DpiSettings.vue      #   参数设置
+│   │   ├── ResultPanel.vue      #   结果报告
+│   │   ├── Leaderboard.vue      #   排行榜
+│   │   ├── AuthModal.vue        #   登录 / 注册弹窗
+│   │   └── HeroBanner.vue       #   首屏欢迎区
+│   ├── cloud/client.js          # 云服务客户端（唯一实例）
+│   ├── utils/storage.js         # localStorage 安全读写封装
+│   ├── styles.css               # 全局样式 + 响应式断点
 │   ├── App.vue
 │   └── main.js
-├── electron/                # Electron 主进程与 preload
-│   ├── main.js              #   主进程：窗口、CSP、IPC、单实例锁
-│   └── preload.js           #   contextBridge 安全桥接
-├── dist/                    # 构建产物（git 忽略）
-├── Dockerfile               # 多阶段构建镜像
-├── docker-compose.yml       # 一键部署编排
-├── nginx.conf               # 生产环境静态托管配置
-├── start.bat / stop.bat     # Windows 启动/停止脚本
-└── vite.config.js
+├── electron/
+│   ├── main.js                  # 主进程（contextIsolation 已启用）
+│   └── preload.js               # 最小 IPC 桥接
+├── .github/
+│   ├── workflows/ci.yml         # CI：测试 + 构建 + 产物完整性检查
+│   └── ISSUE_TEMPLATE/          # Issue 模板
+├── db/                          # 排行榜数据库结构（结构记录与重建参考）
+│   ├── 001_leaderboard_schema.sql  #   表结构 + RLS 策略
+│   └── 002_leaderboard_rpc.sql     #   提交函数（含防刷与越界校验）
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── start.bat / stop.bat         # Windows 一键启停
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
 ```
 
 ---
 
-## 技术栈
+## 工程实践
 
-| 层| 选型 | 说明 |
-| --- | --- | --- |
-| 框架 | Vue 3.5 | Composition API + `<script setup>` |
-| 构建 | Vite 5.4 | 产物为 IIFE 格式，规避 `file://` 下 ESM 的 CORS 限制 |
-| 状态 | Pinia 2 | 设置与结果的集中管理 |
-| 桌面 | Electron 33 | `contextIsolation` + `contextBridge` 安全桥接 |
-| 部署 | Nginx / Docker | gzip + 资源长缓存 + 容器健康检查 |
-| 测试 | `node:test` | 零依赖跑核心逻辑单测 |
+这个项目在实现过程中做了一些刻意的工程决策，记录在此以便理解代码为何这样写。
+
+### 纯逻辑与展示严格分离
+
+`src/core/` 下的文件**不引入 Vue 或 Pinia**，因此可以直接在 Node 环境跑单元测试，
+无需 jsdom 或测试框架。测试总计 45 项，覆盖算法边界、脏数据防护与持久化行为。
+
+### 数值防御贯穿始终
+
+`typeof NaN === "number"` 为 **true** —— 只用 `typeof` 判断数值有效性会把 NaN 当成合法值。
+排行榜评分模块曾因此算出 NaN 总分，现已统一改用 `Number.isFinite()`。
+这条规则已写入 [CONTRIBUTING.md](CONTRIBUTING.md)，作为硬性要求。
+
+### 存储永不抛异常
+
+`src/utils/storage.js` 统一封装 localStorage 读写，全部 `try/catch` 包裹。
+隐私模式、配额超限、JSON 解析失败都不会让页面崩溃。
+
+### 画布坐标与帧率防护
+
+- 统一使用 CSS 像素作为逻辑坐标，与鼠标事件坐标一致，避免缩放错位
+- 帧间隔 `dt` 钳制在 100ms 内，防止后台切回时靶位瞬移
+- 离屏预渲染背景网格，避免每帧重复绘制
+
+### CSP 与 Electron 加固
+
+- 产物 HTML 不含任何内联脚本（`script-src 'self'` 下会被拦截），CI 有专门检查
+- Electron 启用 `contextIsolation`，关闭 `nodeIntegration`
+- preload 仅暴露必要 IPC 接口
+
+### 动画性能
+
+进场动画只用 `transform` / `opacity`，不触发重排；完整支持
+`prefers-reduced-motion`，系统开启「减少动态效果」时内容仍可见。
+
+### 排行榜的防刷设计
+
+榜单写入走 PostgreSQL 函数 `submit_leaderboard_score`（`SECURITY DEFINER`），
+而非客户端直接 INSERT。服务端强制三件事：
+
+1. **分数越界直接拒绝** —— 不是钳制到边界。
+   钳制会让「提交 9999」变成合法满分，比不校验更危险。
+2. **同设备只保留最高分** —— `player_key` 唯一约束 + `ON CONFLICT` 时比较总分，
+   低分提交不会覆盖高分，重复提交也无法堆积刷榜。
+3. **名次由服务端计算** —— 跨行聚合统计在函数内完成，客户端无法伪造排名。
+
+表结构与函数定义记录在 [`db/`](db/) 目录下，可在自有环境重建。
 
 ---
 
-## 安全设计
+## 部署
 
-项目对安全做了系统性加固，可直接对外部署：
-
-- **CSP 响应头** —— Nginx 与 Electron 双侧注入 `script-src 'self'`，禁止内联脚本与第三方脚本
-- **上下文隔离** —— 渲染层 `nodeIntegration: false` + `contextIsolation: true`，preload 仅白名单暴露两个接口
-- **外链白名单** —— `setWindowOpenHandler` 只放行 `http/https`，其余协议一律拒绝
-- **导航限制** —— `will-navigate` 限定应用自身源，防止任意跳转
-- **单实例锁** —— 避免多开共享 `localStorage` 产生写竞争
-- **存储防御** —— 所有 `localStorage` 读写经try/catch 封装，隐私模式/配额超限不中断用户流程
-- **输入校验** —— DPI 等数值统一钳制到合法区间，非法值兜底
-
----
-
-## 开发与测试
+### Web
 
 ```bash
-# 单元测试（算法 / 靶位 / 设置 store，共 24 项）
-npm test
-
-# 构建产物预览
-npm run build && npm run serve
+npm run build
+# 产物在 dist/，为纯静态文件，任意静态服务器可托管
 ```
 
-测试覆盖核心算法（灵敏度生成、DPI 归一、权重计算）与设置 store（深合并、预设应用、CRUD）。
+### Docker
+
+```bash
+docker compose up -d --build    # http://localhost:8080
+```
+
+### 桌面端
+
+```bash
+npm run build:win    # Windows NSIS 安装包
+npm run build:mac    # macOS DMG + ZIP
+```
+
+### 云服务配置
+
+排行榜依赖 WorkBuddy Cloud Service。默认使用内置配置，clone 后开箱即用；
+如需接入自己的环境，复制 `.env.example` 为 `.env.local` 并覆盖：
+
+```bash
+VITE_CLOUD_ENDPOINT=https://your-app.app.workbuddy.host
+VITE_CLOUD_OAUTH_RELAY=https://www.workbuddy.cn/v2/as/genie-baas/oauth
+VITE_CLOUD_PUBLISHABLE_KEY=wbpk_xxx
+```
+
+> 这些是面向终端用户的公开配置，不含服务端密钥。
+> 服务端会对请求来源做精确 Origin 校验，因此本地 `localhost` 访问线上榜单可能受限。
 
 ---
 
 ## 常见问题
 
-<details>
-<summary><b>双击 start.bat 没反应？</b></summary>
+**Q：为什么不用现成的灵敏度计算公式？**
+A：现成公式基于问卷输入，输入的是「自我感觉」，不是「实际表现」。
+本项目的输入是真实测试数据，所以结果与你自己的手感绑定。
 
-确认 Node.js 已安装并加入 PATH。右键脚本 →「以管理员身份运行」，观察命令行窗口的报错信息。
-若提示端口占用，先运行 `stop.bat` 清理。
-</details>
+**Q：跟枪科目为什么用逐帧判定而不是点击？**
+A：跟枪考察的是「能否持续贴住移动靶」，点击判定无法反映贴靶时长。
+逐帧统计命中率能更真实地反映跟枪稳定性。
 
-<details>
-<summary><b>直接双击 index.html 为什么白屏？</b></summary>
+**Q：转视角的限时窗口为什么放宽到 2.8 秒？**
+A：需要覆盖「发现目标 → 转身 → 瞄准」的完整链路。
+窗口过短会系统性拉低命中率，进而误导灵敏度校正逻辑。
 
-根目录的 `index.html` 是 Vite **开发入口**，引用 `/src/main.js`，仅在 dev server 下可用。
-现在检测到 `file://` 协议会自动跳转到 `dist/index.html`。
-若仍白屏，说明尚未构建产物，执行 `npm run build` 或直接双击 `start.bat`。
-</details>
+**Q：排行榜分数能改吗？**
+A：服务端做了分数范围钳制与「同设备只保留最高分」处理，
+但无法完全阻止篡改客户端代码伪造分数 —— 这是纯前端竞技榜单的固有特性。
 
-<details>
-<summary><b>测试需要多久？</b></summary>
-
-4 科合计约 49 秒纯测试时间（12s + 15s + 10s + 12s），加上每科倒计时与科目间休息，
-完整流程约 2–3 分钟。建议按顺序完成，跳过科目会降低最终得分的统计权重。
-</details>
-
-<details>
-<summary><b>测试结果准吗？</b></summary>
-
-结果反映的是你在浏览器环境下的**相对手感**，而非游戏内绝对表现——鼠标垫摩擦、
-屏幕尺寸、手指发力习惯都会造成偏差。建议将结果作为起点，在训练场实测 10 分钟对枪验证后再固化。
-</details>
-
-<details>
-<summary><b>数据会上传吗？</b></summary>
-
-不会。项目是纯前端应用，无后端服务，所有数据仅存于浏览器 `localStorage`。
-清除浏览器数据即完全重置。
-</details>
+**Q：为什么登录不能真的保护数据？**
+A：纯前端无法安全保管凭据。当前实现用于展示完整认证流程，
+真实接入需替换 `configureAuthAdapter()` 的适配器。详见 [SECURITY.md](SECURITY.md)。
 
 ---
 
-## 免责声明
+## 路线图
 
-本工具生成的灵敏度是基于网页端仿真测试数据的**建议值**，不保证与游戏内实际手感完全一致。
-《无畏契约》为 Riot Games 的商标，本项目为第三方开源工具，与 Riot Games 无任何关联。
-请自行判断并承担使用后果。
+- [x] 4 科仿真测试与加权算法
+- [x] 自由练枪 5 场景
+- [x] 准星自定义与预设管理
+- [x] 首屏进场动画与响应式适配
+- [x] 登录流程（前端演示级）
+- [x] 竞技排行榜与云端存储
+- [ ] 接入真实认证服务，替换演示适配器
+- [ ] 排行榜服务端校验（防客户端篡改）
+- [ ] 成绩趋势图与个人历史对比
+- [ ] 更多练习场景与难度分级
 
 ---
 
-## 贡献
+## 许可协议
 
-欢迎提交 Issue 和 Pull Request。提交前请确保：
+[MIT](LICENSE) © VAL Sens Studio
 
-```bash
-npm test        # 单元测试全部通过
-npm run build   # 构建无报错
-```
+本项目为个人作品，与 Riot Games 无任何关联。
+《无畏契约》/ VALORANT 为 Riot Games 的商标，此处仅作工具名称指代。
 
-新增功能建议同步更新对应模块的测试，并在 README 中补充说明。
+---
 
-## License
+## 致谢
 
-[MIT](./LICENSE) © 2026 VAL Sens Studio
+感谢每一个提交 Issue、提出算法改进建议的人。

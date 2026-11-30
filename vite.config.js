@@ -36,7 +36,16 @@ export default defineConfig({
   },
   base: "./",
   server: {
+    host: "0.0.0.0",
+    // 云端发布通过反向代理域名访问，放开 Host 校验避免 "Blocked request"
+    allowedHosts: true,
     port: 5173,
+    strictPort: true,
+  },
+  preview: {
+    host: "0.0.0.0",
+    allowedHosts: true,
+    port: 4173,
     strictPort: true,
   },
   build: {

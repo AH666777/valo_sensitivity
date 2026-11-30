@@ -109,6 +109,9 @@ let frameAcc = {
   overshootFrames: 0,
   offsetSum: 0,
   offsetN: 0,
+  firstHitMs: 0,
+  reactionSum: 0,
+  reactionN: 0,
 };
 let prevMouse = null;
 let prevTarget = null;
@@ -156,7 +159,7 @@ function resetRun() {
   particles = [];
   hitCount.value = 0;
   totalSpawned.value = 0;
-  frameAcc = { hitFrames: 0, missFrames: 0, overshootFrames: 0, offsetSum: 0, offsetN: 0 };
+  frameAcc = { hitFrames: 0, missFrames: 0, overshootFrames: 0, offsetSum: 0, offsetN: 0, firstHitMs: 0, reactionSum: 0, reactionN: 0 };
   prevMouse = null;
   prevTarget = null;
   Object.assign(stat, { hitRate: 0, avgError: 0, overshoot: 0, samples: 0, duration: 0 });
@@ -281,6 +284,14 @@ function collectPoint() {
       hitCount.value += 1;
       frameAcc.offsetSum += d;
       frameAcc.offsetN += 1;
+      // 反应时间采集：靶位出现 → 首次命中 的间隔（转视角/定点/急停有明确 spawnAt）
+      if (t.spawnAt > 0) {
+        const rt = t.hitAt - t.spawnAt;
+        // 首击时间：从测试开始到第一次命中
+        if (frameAcc.firstHitMs === 0) frameAcc.firstHitMs = rt;
+        frameAcc.reactionSum += rt;
+        frameAcc.reactionN += 1;
+      }
       burst(t.x, t.y);
     }
   }
@@ -420,6 +431,8 @@ function finishRun() {
       hitRate: Math.round(hitRate),
       avgError,
       samples: frameAcc.offsetN,
+      duration,
+      firstHitMs: frameAcc.firstHitMs,
     });
   } else {
     results.submitTest(props.type, {
@@ -427,6 +440,9 @@ function finishRun() {
       avgError,
       overshoot: props.type === "aimlab" ? overshoot : 0,
       samples: frameAcc.offsetN,
+      duration,
+      firstHitMs: frameAcc.firstHitMs,
+      avgReactionMs: frameAcc.reactionSum > 0 ? frameAcc.reactionSum / frameAcc.reactionN : 0,
     });
   }
 

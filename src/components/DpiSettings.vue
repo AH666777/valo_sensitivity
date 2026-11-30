@@ -22,7 +22,7 @@
 
         <div class="field">
           <label>鼠标回报率（Hz）</label>
-          <select :value="settings.pollingRate" @change="settings.setPollingRate($event.target.value)">
+          <select v-model.number="pollingRateModel">
             <option :value="125">125 Hz</option>
             <option :value="500">500 Hz</option>
             <option :value="1000">1000 Hz</option>
@@ -52,7 +52,7 @@
       <div class="field-row">
         <div class="field">
           <label>测试倒计时（秒）</label>
-          <select :value="settings.countdownSec" @change="settings.setCountdownSec($event.target.value)">
+          <select v-model.number="countdownModel">
             <option :value="3">3 秒</option>
             <option :value="5">5 秒</option>
             <option :value="10">10 秒</option>
@@ -174,6 +174,15 @@ const presetName = ref("");
 // 带保护的准星设置（避免 crosshair 意外为 undefined 时崩溃）
 const crosshair = computed(() => settings.crosshair ?? {
   color: "#4ade80", thickness: 2, length: 6, gap: 2, dot: true, outline: true,
+});
+// v-model 绑定计算属性：保证 select 初次渲染即选中正确项（:value 在 select 上不可靠）
+const pollingRateModel = computed({
+  get: () => settings.pollingRate,
+  set: (v) => settings.setPollingRate(v),
+});
+const countdownModel = computed({
+  get: () => settings.countdownSec,
+  set: (v) => settings.setCountdownSec(v),
 });
 const edpiPreviewText = computed(() => {
   const sens = settings.lastSens ?? 0.35;

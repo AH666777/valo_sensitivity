@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: 单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 运行测试
+        run: npm test
+
+  build:
+    name: 生产构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建
+        run: npm run build
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  lint:
+    name: 产物完整性检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建
+        run: npm run build
+
+      - name: 校验产物未包含内联脚本（CSP script-src 'self'）
+        run: |
+          if grep -qiE '<script[^>]*>[^<]' dist/index.html; then
+            echo "::error::产物 HTML 含有内联脚本，会被 CSP 拦截"
+            exit 1
+          fi
+          echo "产物 HTML 无内联脚本，检查通过"
+
+      - name: 校验产物未泄露敏感文件
+        run: |
+          if [ -f dist/.env ] || [ -f dist/.env.local ]; then
+            echo "::error::产物包含环境变量文件"
+            exit 1
+          fi
+          echo "产物未包含环境变量文件，检查通过"

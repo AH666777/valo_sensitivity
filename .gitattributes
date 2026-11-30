@@ -1,0 +1,22 @@
+# 统一换行符，避免 Windows / macOS / Linux 混用导致的 diff 噪音
+# 默认：仓库内统一存 LF，检出时按平台转换
+* text=auto eol=lf
+
+# Windows 批处理脚本必须是 CRLF + GBK，否则 cmd 解析中文会崩溃
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+
+# 明确排除的文件类型
+*.docx binary
+*.pdf binary

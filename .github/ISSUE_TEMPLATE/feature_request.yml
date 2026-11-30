@@ -1,0 +1,36 @@
+name: 功能建议
+labels: ["enhancement", "待讨论"]
+assignees: ""
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解决的问题
+      description: 这个功能能解决什么实际痛点？
+      placeholder: 作为 VALORANT 玩家，我希望……从而能够……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的实现方式
+      description: 大致思路即可，无需考虑代码细节
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的其他方案
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issue，确认不是重复建议
+          required: true

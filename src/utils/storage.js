@@ -10,6 +10,10 @@ export const STORAGE_KEYS = {
   lastSens: "val-sens-lastsen-v1",
   lastView: "val-sens-lastview-v1",
   introDone: "val-sens-intro-done-v1",
+  authSession: "val-sens-auth-session-v1", // 当前登录会话
+  authUsers: "val-sens-auth-users-v1", // 本地演示账号表（仅前端流程演示）
+  playerKey: "val-sens-player-key-v1", // 排行榜设备标识（用于去重，只保留最高分）
+  rankNickname: "val-sens-rank-nickname-v1", // 排行榜昵称
 };
 
 export function safeGet(key) {
