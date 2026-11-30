@@ -13,7 +13,7 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-45%20passed-success)](https://nodejs.org/)
 [![GitHub Stars](https://img.shields.io/github/stars/AH666777/valo_sensitivity?style=social)](https://github.com/AH666777/valo_sensitivity)
-[![Gitee Stars](https://gitee.com/ah6667778/valo_sensitivity?style=flat-square&logo=gitee&logoColor=white)](https://gitee.com/ah6667778/valo_sensitivity)
+[![同步发布](https://img.shields.io/badge/%E5%90%8C%E6%AD%A5%E5%8F%91%E5%B8%83-Gitee-C71D23?style=flat-square&logo=gitee&logoColor=white)](https://gitee.com/ah6667778/valo_sensitivity)
 
 [在线体验](https://valo-sens-generator.app.workbuddy.host/?sharecode=RTDP7UCY4L) ·
 [GitHub](https://github.com/AH666777/valo_sensitivity) ·
