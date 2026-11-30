@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: 使用问题
-    url: https://github.com/ah6667778/valo_sensitivity/issues/new?template=bug_report.yml
+    url: https://github.com/AH666777/valo_sensitivity/issues/new?template=bug_report.yml
     about: 遇到功能异常或数据不正确，请在这里反馈
   - name: 功能建议
-    url: https://github.com/ah6667778/valo_sensitivity/issues/new?template=feature_request.yml
+    url: https://github.com/AH666777/valo_sensitivity/issues/new?template=feature_request.yml
     about: 对灵敏度算法、练枪科目、排行榜提出的改进想法
   - name: Gitee 镜像仓库
     url: https://gitee.com/ah6667778/valo_sensitivity/issues

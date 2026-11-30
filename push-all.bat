@@ -54,7 +54,7 @@ if errorlevel 1 (
 echo.
 echo [完成] 两个平台均已同步
 echo    Gitee : https://gitee.com/ah6667778/valo_sensitivity
-echo    GitHub: https://github.com/ah6667778/valo_sensitivity
+echo    GitHub: https://github.com/AH666777/valo_sensitivity
 echo.
 pause
 exit /b 0
