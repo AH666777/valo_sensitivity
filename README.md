@@ -12,8 +12,12 @@
 [![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=47848F)](https://www.electronjs.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-45%20passed-success)](https://nodejs.org/)
+[![GitHub Stars](https://img.shields.io/github/stars/ah6667778/valo_sensitivity?style=social)](https://github.com/ah6667778/valo_sensitivity)
+[![Gitee Stars](https://gitee.com/ah6667778/valo_sensitivity?style=flat-square&logo=gitee&logoColor=white)](https://gitee.com/ah6667778/valo_sensitivity)
 
 [在线体验](https://valo-sens-generator.app.workbuddy.host/?sharecode=RTDP7UCY4L) ·
+[GitHub](https://github.com/ah6667778/valo_sensitivity) ·
+[Gitee 镜像](https://gitee.com/ah6667778/valo_sensitivity) ·
 [报告问题](https://github.com/ah6667778/valo_sensitivity/issues) ·
 [贡献指南](CONTRIBUTING.md)
 

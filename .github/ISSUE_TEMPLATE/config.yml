@@ -6,3 +6,6 @@ contact_links:
   - name: 功能建议
     url: https://github.com/ah6667778/valo_sensitivity/issues/new?template=feature_request.yml
     about: 对灵敏度算法、练枪科目、排行榜提出的改进想法
+  - name: Gitee 镜像仓库
+    url: https://gitee.com/ah6667778/valo_sensitivity/issues
+    about: 本项目同时镜像在 Gitee，该平台的 Issue 请在此提交
