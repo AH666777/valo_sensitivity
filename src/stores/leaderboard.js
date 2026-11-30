@@ -125,6 +125,11 @@ export const useLeaderboardStore = defineStore("leaderboard", {
         );
         this.myEntry = me || null;
         this.myRank = me ? me.rank : null;
+
+        // 我不在前 limit 条内时，用计数查询真实名次（避免只能看到前 50 名）
+        if (!me) {
+          this.myRank = await this.fetchMyRank();
+        }
       } catch (err) {
         // 云端不可用：降级为本地榜（仅提示，不阻断功能）
         this.online = false;
@@ -132,6 +137,37 @@ export const useLeaderboardStore = defineStore("leaderboard", {
         this.loadLocalFallback();
       } finally {
         this.loading = false;
+      }
+    },
+
+    /**
+     * 查询我的真实名次：统计分数比我高的人数 + 1。
+     * 榜单列表只取前 N 条，但名次需要反映全量排名，故单独计数。
+     */
+    async fetchMyRank() {
+      try {
+        const key = getPlayerKey();
+        const { data: mine, error: mineErr } = await withTimeout(
+          cloud.database
+            .from(TABLE)
+            .select("total_score, updated_at")
+            .eq("player_key", key)
+            .maybeSingle()
+        );
+        if (mineErr) throw mineErr;
+        if (!mine) return null;
+
+        const { count, error: countErr } = await withTimeout(
+          cloud.database
+            .from(TABLE)
+            .select("id", { count: "exact", head: true })
+            .gt("total_score", mine.total_score)
+        );
+        if (countErr) throw countErr;
+        return (count ?? 0) + 1;
+      } catch {
+        // 排名查询失败不影响榜单主体展示，静默降级
+        return null;
       }
     },
 
