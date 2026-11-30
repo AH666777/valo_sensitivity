@@ -5,6 +5,7 @@
   "description": "基于测试数据自动生成无畏契约合规灵敏度的智能工具",
   "author": "VAL Sens Studio",
   "license": "MIT",
+  "type": "module",
   "keywords": [
     "valorant",
     "sensitivity",

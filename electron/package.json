@@ -1,0 +1,4 @@
+{
+  "//": "Electron 主进程与 preload 使用 CommonJS（require 语法），需局部声明以覆盖根目录的 ESM 设置",
+  "type": "commonjs"
+}
