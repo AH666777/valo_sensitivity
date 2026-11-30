@@ -124,6 +124,7 @@ npm run dev      # 开发服务器 → http://localhost:5173
 | `start.bat` | 构建 → 启动预览服务（4173）→ 自动打开浏览器 |
 | `start.bat dev` | 开发模式（5173），改代码即时生效 |
 | `stop.bat` | 按窗口标题 + 端口双重清理，释放 4173 / 5173 |
+| `push-all.bat` | 跑测试 → 依次推送到 Gitee 与 GitHub |
 
 > 脚本采用 **GBK(cp936) 编码 + CRLF**，这是中文 Windows 下 cmd 的标准做法。
 > 请勿随意改变编码，否则 cmd 解析多字节汉字时会崩溃。
@@ -139,6 +140,27 @@ npm run build:win  # 打包 Windows 安装包
 npm run build:mac  # 打包 macOS 应用
 npm run dev:all    # Electron 开发模式
 ```
+
+### 双平台同步推送
+
+仓库同时发布在 [GitHub](https://github.com/ah6667778/valo_sensitivity) 与
+[Gitee](https://gitee.com/ah6667778/valo_sensitivity)，本地配置了两个远程：
+
+```bash
+git remote -v
+# origin  https://gitee.com/ah6667778/valo_sensitivity.git
+# github  https://github.com/ah6667778/valo_sensitivity.git
+
+git push origin main    # 推到 Gitee
+git push github main    # 推到 GitHub
+```
+
+Windows 下可直接双击 `push-all.bat`：自动跑测试再依次推送两个平台，
+任一平台失败不影响另一平台。
+
+> ⚠️ 推送到 GitHub 需要**个人访问令牌**（Personal Access Token）而非账号密码，
+> GitHub 已停用密码方式推送。令牌在 Settings → Developer settings →
+> Personal access tokens 生成，勾选 `repo` 权限即可。
 
 ### Docker 部署
 
